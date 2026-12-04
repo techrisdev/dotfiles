@@ -1,2 +1,4 @@
-# dotfiles
-My Dotfiles. Everything Nord Dark. Beautiful MacOS.
+# Dotfiles
+My Dotfiles. Everything Nord Dark. Beautiful MacOS. Simple, clean, yet powerful.
+
+
