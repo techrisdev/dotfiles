@@ -1,0 +1,40 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-shift-b": [
+        "task::Spawn",
+        {
+          "task_name": "SwiftBuild"
+        }
+      ],
+      "cmd-r": [
+        "task::Spawn",
+        {
+          "task_name": "SwiftRun"
+        }
+      ]
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-i": "editor::Indent"
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "cmd-]": "editor::Indent"
+    }
+  },
+  {
+      "context": "Editor",
+      "bindings": {
+        "cmd-n": [
+          "workspace::SendKeystrokes",
+          "cmd-shift-e cmd-n"
+        ]
+      }
+  }
+]

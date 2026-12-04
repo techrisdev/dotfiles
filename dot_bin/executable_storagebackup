@@ -1,0 +1,1 @@
+rsync -avh --progress --delete "/Volumes/Storage/" "/Volumes/Storage Backup/"

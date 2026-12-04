@@ -1,0 +1,178 @@
+#!/usr/bin/env bash
+set -e
+
+ZED_CONFIG_DIR="$HOME/.config/zed"
+mkdir -p "$ZED_CONFIG_DIR"
+
+echo "=== Step 1: Installing Homebrew Dependencies ==="
+if ! brew tap | grep -q "luxmentis/tap"; then
+    brew tap luxmentis/tap https://codeberg.org/luxmentis/homebrew-tap
+fi
+brew install xcode-build-server xcede xcbeautify
+
+echo "=== Step 2: Creating Xcode Preview Helper Script ==="
+mkdir -p "$HOME/.local/bin"
+cat << 'EOF' > "$HOME/.local/bin/xcode-open-file"
+#!/bin/sh
+osascript <<END
+tell application "Xcode"
+    open POSIX file "$1"
+end tell
+END
+EOF
+chmod +x "$HOME/.local/bin/xcode-open-file"
+
+echo "=== Step 3: Merging Global Zed Settings, Tasks, and Keymaps ==="
+# Using Python to update JSON files safely without wiping existing configurations
+python3 - << 'EOF'
+import json, os
+
+zed_dir = os.path.expanduser("~/.config/zed")
+
+# 1. Update settings.json (Add DAP for Swift/xcede)
+settings_path = os.path.join(zed_dir, "settings.json")
+settings_data = {}
+if os.path.exists(settings_path):
+    try:
+        with open(settings_path, "r") as f:
+            settings_data = json.load(f)
+    except Exception:
+        settings_data = {}
+
+if "dap" not in settings_data:
+    settings_data["dap"] = {}
+settings_data["dap"]["Swift"] = {"binary": "/opt/homebrew/bin/xcede"}
+
+with open(settings_path, "w") as f:
+    json.dump(settings_data, f, indent=2)
+
+# 2. Update tasks.json (Append global Swift tasks)
+tasks_path = os.path.join(zed_dir, "tasks.json")
+tasks_data = []
+if os.path.exists(tasks_path):
+    try:
+        with open(tasks_path, "r") as f:
+            tasks_data = json.load(f)
+    except Exception:
+        tasks_data = []
+
+new_tasks = [
+  {"label": "SwiftBuild", "command": "xcede build", "save": "all", "allow_concurrent_runs": False, "reveal": "no_focus", "hide": "never"},
+  {"label": "SwiftRun", "command": "xcede buildrun", "save": "all", "allow_concurrent_runs": False, "reveal": "no_focus", "hide": "never"},
+  {"label": "SwiftDebug", "adapter": "Swift", "request": "launch", "program": "xcede:", "build": "SwiftBuild", "save": "all"},
+  {"label": "$ZED_CUSTOM_SWIFT_TEST_CLASS test", "command": "xcede", "args": ["test", "$ZED_CUSTOM_SWIFT_TEST_CLASS"], "save": "all", "tags": ["swift-xctest-class", "swift-testing-suite"]},
+  {"label": "$ZED_CUSTOM_SWIFT_TEST_CLASS.$ZED_CUSTOM_SWIFT_TEST_FUNC test", "command": "xcede", "args": ["test", "$ZED_CUSTOM_SWIFT_TEST_CLASS", "$ZED_CUSTOM_SWIFT_TEST_FUNC"], "save": "all", "tags": ["swift-xctest-func", "swift-testing-member-func"]},
+  {"label": "$ZED_CUSTOM_SWIFT_TEST_FUNC test", "command": "xcede", "args": ["test", "-", "$ZED_CUSTOM_SWIFT_TEST_FUNC"], "save": "all", "tags": ["swift-testing-bare-func"]},
+  {"label": "Open current file in Xcode", "command": "xcode-open-file", "args": ["$ZED_FILE"], "save": "current", "hide": "always", "reveal": "never"}
+]
+
+existing_labels = {t.get("label") for t in tasks_data if isinstance(t, dict)}
+for t in new_tasks:
+    if t["label"] not in existing_labels:
+        tasks_data.append(t)
+
+with open(tasks_path, "w") as f:
+    json.dump(tasks_data, f, indent=2)
+
+# 3. Update keymap.json (Append bindings)
+keymap_path = os.path.join(zed_dir, "keymap.json")
+keymap_data = []
+if os.path.exists(keymap_path):
+    try:
+        with open(keymap_path, "r") as f:
+            keymap_data = json.load(f)
+    except Exception:
+        keymap_data = []
+
+bindings = {
+    "cmd-b": ["task::Spawn", {"task_name": "SwiftBuild"}],
+    "cmd-r": ["task::Spawn", {"task_name": "SwiftRun"}],
+    "cmd-shift-o": ["task::Spawn", {"task_name": "Open current file in Xcode"}]
+}
+
+binding_added = False
+for entry in keymap_data:
+    if isinstance(entry, dict) and "bindings" in entry:
+        entry["bindings"].update(bindings)
+        binding_added = True
+        break
+
+if not binding_added:
+    keymap_data.append({"bindings": bindings})
+
+with open(keymap_path, "w") as f:
+    json.dump(keymap_data, f, indent=2)
+
+EOF
+
+echo "=== Step 4: Detecting Project File & Scheme ==="
+WORKSPACE=$(find . -maxdepth 1 -name "*.xcworkspace" -not -name "project.xcworkspace" | head -n 1)
+PROJECT=$(find . -maxdepth 1 -name "*.xcodeproj" | head -n 1)
+
+PROJECT_ARG=""
+PROJECT_NAME=""
+
+if [ -n "$WORKSPACE" ]; then
+    PROJECT_ARG="-workspace ${WORKSPACE#./}"
+    PROJECT_NAME=$(basename "$WORKSPACE" .xcworkspace)
+elif [ -n "$PROJECT" ]; then
+    PROJECT_ARG="-project ${PROJECT#./}"
+    PROJECT_NAME=$(basename "$PROJECT" .xcodeproj)
+else
+    echo "Error: No .xcworkspace or .xcodeproj found in the current directory."
+    exit 1
+fi
+
+SCHEME=$(xcodebuild -list $PROJECT_ARG 2>/dev/null | awk '/Schemes:/{flag=1; next} /^$/{flag=0} flag' | sed -e 's/^[ \t]*//' | head -n 1)
+if [ -z "$SCHEME" ]; then
+    SCHEME="$PROJECT_NAME"
+fi
+
+echo "Project file: ${PROJECT_ARG#* }"
+echo "Target Scheme: $SCHEME"
+
+echo "=== Step 5: Configuring xcode-build-server ==="
+xcode-build-server config -scheme "$SCHEME" $PROJECT_ARG
+
+echo "=== Step 6: Creating Local Project Configuration Files ==="
+# 1. Generate xcede.yml
+cat << EOF > xcede.yml
+scheme: $SCHEME
+platform: sim
+device: "iPhone 16 Pro"
+buildwithxcode: true
+testtarget: ${SCHEME}Tests
+EOF
+
+# 2. Generate local project .zed/tasks.json
+mkdir -p .zed
+cat << EOF > .zed/tasks.json
+[
+  {
+    "label": "SwiftBuild",
+    "command": "xcede build",
+    "save": "all",
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "never"
+  },
+  {
+    "label": "SwiftRun",
+    "command": "xcede buildrun",
+    "save": "all",
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "never"
+  }
+]
+EOF
+
+echo ""
+echo "=== Complete Setup Summary ==="
+echo "1. Brew tools installed: xcode-build-server, xcede, xcbeautify."
+echo "2. Global configs merged in ~/.config/zed/ without wiping existing data."
+echo "3. Helper script created at ~/.local/bin/xcode-open-file."
+echo "4. Project configured with xcode-build-server using scheme '$SCHEME'."
+echo "5. Local xcede.yml and .zed/tasks.json files generated."
+echo ""
+echo "Make sure '$HOME/.local/bin' is in your PATH. Perform one build in Xcode, then restart Zed to activate indexing!"

@@ -1,0 +1,69 @@
+{
+  "cli_default_open_behavior": "new_window",
+  "language_models": {
+    "openai_compatible": {
+      "OmniRoute": {
+        "api_url": "http://localhost:20128/v1",
+        "available_models": [
+          {
+            "name": "auto",
+            "display_name": "OmniRoute Auto",
+            "max_tokens": 10000000000000000
+          }
+        ]
+      }
+    }
+  },
+  "active_pane_modifiers": {
+    "border_size": 0.0
+  },
+  "icon_theme": "Material Icon Theme",
+  "disable_ai": false,
+  "agent_servers": {
+
+  },
+  "tabs": {
+    "file_icons": false,
+    "git_status": false,
+  },
+  "max_tabs": 6,
+  "tab_bar": {
+    "show_pinned_tabs_in_separate_row": false,
+    "show_tab_bar_buttons": false,
+    "show": true
+  },
+  "agent_buffer_font_family": "JetBrainsMono Nerd Font",
+  "ui_font_weight": 400.0,
+  "ui_font_size": 15,
+  "buffer_font_size": 15,
+  "buffer_font_family": "FiraMono Nerd Font Mono",
+  "ui_font_family": "FiraMono Nerd Font Mono",
+  "terminal": {
+    "flexible": false,
+    "dock": "right",
+    "font_size": 14.0,
+    "font_family": "FiraMono Nerd Font Mono",
+    "shell": {
+      "program": "/opt/homebrew/bin/fish"
+    }
+  },
+  "project_panel": {
+    "hide_gitignore": false,
+    "dock": "left",
+  },
+  "theme": "Nord Darker",
+  "vim_mode": true,
+  "auto_indent": "syntax_aware",
+  "auto_indent_on_paste": true,
+  "autosave": "on_focus_change",
+  "hard_tabs": true,
+  "indent_guides": {
+      "enabled": false
+  },
+  "dap": {
+    "Swift": {
+      "binary": "/opt/homebrew/bin/xcede"
+    }
+  }
+
+}

@@ -1,0 +1,15 @@
+{
+  "Global Swift Header": {
+    "prefix": "header",
+    "body": [
+      "//",
+      "//  $TM_FILENAME",
+      "//  SchoolOne",
+      "//",
+      "//  Created by Christopher Kleiner on $CURRENT_DATE.$CURRENT_MONTH.$CURRENT_YEAR.",
+      "//",
+      ""
+    ],
+    "description": "Inserts standard Xcode file header"
+  }
+}

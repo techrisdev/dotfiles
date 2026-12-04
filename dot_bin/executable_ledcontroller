@@ -1,0 +1,113 @@
+#!/bin/bash
+
+# Pfad zur Statusdatei (wird im versteckten Home-Verzeichnis abgelegt)
+STATE_FILE="$HOME/.led_strip_state"
+
+# Prüfen, ob Argumente übergeben wurden. Wenn nicht, Hilfe anzeigen.
+if [ -z "$1" ]; then
+    echo "Benutzung:"
+    echo "  $0 toggle         -> Zwischen An/Aus wechseln (für alle Streifen)"
+    echo "  $0 on             -> Alle Einschalten"
+    echo "  $0 off            -> Alle Ausschalten"
+    echo "  $0 bright 0-100   -> Helligkeit in % ändern (z.B. $0 bright 50 oder $0 50%)"
+    echo "  $0 255 0 0        -> Farbe für alle ändern (z.B. Rot)"
+    exit 1
+fi
+
+ACTION=$1
+G=$2
+B=$3
+
+# --- TOGGLE LOGIK ---
+if [ "$ACTION" = "toggle" ]; then
+    if [ -f "$STATE_FILE" ]; then
+        # Datei existiert -> LEDs sind an, also jetzt ausschalten
+        ACTION="off"
+        rm "$STATE_FILE"
+    else
+        # Datei existiert nicht -> LEDs sind aus, also jetzt einschalten
+        ACTION="on"
+        touch "$STATE_FILE"
+    fi
+elif [ "$ACTION" = "on" ]; then
+    # Bei explizitem "on" Zustand auf "An" setzen
+    touch "$STATE_FILE"
+elif [ "$ACTION" = "off" ]; then
+    # Bei explizitem "off" Zustand auf "Aus" setzen
+    rm -f "$STATE_FILE"
+fi
+
+# Das eingebettete Python-Skript im Hintergrund ausführen
+/opt/homebrew/bin/python3 - "$ACTION" "$G" "$B" << 'EOF'
+import asyncio
+import sys
+from bleak import BleakScanner, BleakClient
+
+# --- KONFIGURATION ---
+WRITE_UUID = "0000fff3-0000-1000-8000-00805f9b34fb"
+
+async def find_all_led_strips():
+    devices = await BleakScanner.discover(timeout=3.0)
+    matched_devices = []
+    for device in devices:
+        if device.name and "ELK-BLEDDM" in device.name:
+            matched_devices.append(device)
+    return matched_devices
+
+async def send_command_to_all(command_bytes):
+    devices = await find_all_led_strips()
+    if not devices:
+        print("Keine LED-Streifen mit dem Namen 'ELK-BLEDDM' gefunden.")
+        return
+
+    print(f"{len(devices)} LED-Streifen gefunden. Sende Befehl...")
+
+    # Nacheinander (oder parallel) alle gefundenen Streifen ansteuern
+    for device in devices:
+        try:
+            print(f"Verbinde mit {device.name} ({device.address})...")
+            async with BleakClient(device, timeout=10.0) as client:
+                if client.is_connected:
+                    try:
+                        await client.write_gatt_char(WRITE_UUID, command_bytes, response=True)
+                    except Exception:
+                        await client.write_gatt_char(WRITE_UUID, command_bytes, response=False)
+
+                    await asyncio.sleep(0.3) # Puffer für macOS Bluetooth-Stack
+                    print(f"-> Befehl erfolgreich an {device.address} gesendet!")
+                else:
+                    print(f"-> Verbindung zu {device.address} fehlgeschlagen.")
+        except Exception as e:
+            print(f"-> Fehler bei {device.address}: {e}")
+
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:] if a != ""]
+
+    if not args:
+        sys.exit(1)
+
+    action = args[0].lower()
+
+    if action == "on":
+        asyncio.run(send_command_to_all(bytes([0x7e, 0x04, 0x04, 0xf0, 0x00, 0x01, 0xff, 0x00, 0xef])))
+    elif action == "off":
+        asyncio.run(send_command_to_all(bytes([0x7e, 0x04, 0x04, 0x00, 0x00, 0x00, 0xff, 0x00, 0xef])))
+    elif action in ["bright", "brightness", "dim"] or action.endswith("%"):
+        # Helligkeit verarbeiten
+        try:
+            val_str = args[1] if len(args) > 1 else action.replace("%", "")
+            bright_val = int(val_str.replace("%", ""))
+            bright_val = max(0, min(100, bright_val)) # Auf 0-100 begrenzen
+            # ELK-BLEDDM Protokoll für Helligkeit
+            asyncio.run(send_command_to_all(bytes([0x7e, 0x04, 0x01, bright_val, 0x00, 0x00, 0x00, 0x00, 0xef])))
+        except (ValueError, IndexError):
+            print("Fehler: Helligkeit muss eine Zahl von 0 bis 100 sein (z.B. 'bright 50' oder '50%').")
+    elif len(args) == 3:
+        try:
+            r_val = int(args[0])
+            g_val = int(args[1])
+            b_val = int(args[2])
+            asyncio.run(send_command_to_all(bytes([0x7e, 0x07, 0x05, 0x03, r_val, g_val, b_val, 0x00, 0xef])))
+        except ValueError:
+            print("Fehler: RGB-Werte müssen Zahlen sein.")
+EOF

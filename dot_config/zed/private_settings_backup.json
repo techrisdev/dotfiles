@@ -1,0 +1,16 @@
+{
+  "theme": "Catppuccin Mocha",
+  "vim_mode": true,
+  "auto_indent": true,
+  "auto_indent_on_paste": true,
+  "autosave": "on_focus_change",
+  "hard_tabs": true,
+  "indent_guides": {
+      "enabled": false
+  },
+  "dap": {
+    "Swift": {
+      "binary": "/opt/homebrew/bin/xcede"
+    }
+  }
+}

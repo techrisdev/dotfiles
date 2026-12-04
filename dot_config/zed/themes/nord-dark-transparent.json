@@ -1,0 +1,54 @@
+{
+  "name": "Nord Transparent",
+  "author": "Custom",
+  "themes": [
+    {
+      "name": "Nord Transparent",
+      "appearance": "dark",
+      "style": {
+        "background": "#3b4252bf",
+        "surface.background": "#3b4252bf",
+        "editor.background": "#00000000",
+        "editor.gutter.background": "#00000000",
+        "panel.background": "#00000000",
+        "tab_bar.background": "#00000000",
+        "terminal.background": "#00000000",
+        "toolbar.background": "#00000000",
+        "title_bar.background": "#3b4252bf",
+        "status_bar.background": "#3b4252bf",
+        "border": "#4c566a80",
+        "border.variant": "#00000000",
+        "text": "#eceff4",
+        "text.muted": "#d8dee9",
+        "accent": "#88c0d0",
+        "element.background": "#434c5e",
+        "element.hover": "#4c566a",
+        "element.active": "#5e81ac",
+        "element.selected": "#434c5e",
+        "editor.foreground": "#eceff4",
+        "editor.line_number": "#616e88",
+        "editor.active_line.background": "#434c5e40",
+        "editor.selection.background": "#5e81ac66",
+        "editor.highlighted_line.background": "#434c5e50",
+        "editor.active_line_number": "#eceff4",
+        "syntax": {
+          "attribute": { "color": "#8fbcbb" },
+          "boolean": { "color": "#81a1c1" },
+          "comment": { "color": "#616e88", "font_style": "italic" },
+          "constant": { "color": "#81a1c1" },
+          "constructor": { "color": "#8fbcbb" },
+          "function": { "color": "#88c0d0" },
+          "keyword": { "color": "#81a1c1" },
+          "number": { "color": "#b48ead" },
+          "operator": { "color": "#81a1c1" },
+          "property": { "color": "#8fbcbb" },
+          "punctuation": { "color": "#d8dee9" },
+          "string": { "color": "#a3be8c" },
+          "type": { "color": "#8fbcbb" },
+          "variable": { "color": "#d8dee9" },
+          "variable.special": { "color": "#bf616a" }
+        }
+      }
+    }
+  ]
+}

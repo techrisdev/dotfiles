@@ -1,0 +1,61 @@
+[
+	{
+		"label": "SwiftBuild",
+		"command": "xcede build",
+		"save": "all",
+		"allow_concurrent_runs": false,
+		"reveal": "no_focus",
+		"hide": "never",
+	},
+	{
+		"label": "SwiftRun",
+		"command": "xcede buildrun",
+		"save": "all",
+		"allow_concurrent_runs": false,
+		"reveal": "no_focus",
+		"hide": "never",
+	},
+
+	{
+		"label": "SwiftRunLocally",
+		"command": "xcede build mac; and open (bash -c \"xcodebuild -showBuildSettings 2>/dev/null | awk -F ' = ' '/BUILT_PRODUCTS_DIR/ {dir=\\$2} /FULL_PRODUCT_NAME/ {app=\\$2} END {print dir \\\"/\\\" app}'\")",
+		"save": "all",
+		"allow_concurrent_runs": false,
+		"reveal": "no_focus",
+		"hide": "never",
+	},
+
+	{
+		"label": "$ZED_CUSTOM_SWIFT_TEST_CLASS test",
+		"command": "xcede",
+		"args": ["test", "$ZED_CUSTOM_SWIFT_TEST_CLASS"],
+		"save": "all",
+		"tags": ["swift-xctest-class", "swift-testing-suite"],
+	},
+	{
+		"label": "$ZED_CUSTOM_SWIFT_TEST_CLASS.$ZED_CUSTOM_SWIFT_TEST_FUNC test",
+		"command": "xcede",
+		"args": [
+			"test",
+			"$ZED_CUSTOM_SWIFT_TEST_CLASS",
+			"$ZED_CUSTOM_SWIFT_TEST_FUNC",
+		],
+		"save": "all",
+		"tags": ["swift-xctest-func", "swift-testing-member-func"],
+	},
+	{
+		"label": "$ZED_CUSTOM_SWIFT_TEST_FUNC test",
+		"command": "xcede",
+		"args": ["test", "-", "$ZED_CUSTOM_SWIFT_TEST_FUNC"],
+		"save": "all",
+		"tags": ["swift-testing-bare-func"],
+	},
+	{
+		"label": "Open current file in Xcode",
+		"command": "xcode-open-file",
+		"args": ["$ZED_FILE"],
+		"save": "current",
+		"hide": "always",
+		"reveal": "never",
+	},
+]
