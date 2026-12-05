@@ -54,7 +54,7 @@ alias rm='rm -i'
 
 # Chezmoi dotfiles updating
 #
-alias readd="chezmoi re-add; cd "$(chezmoi source-path)";git add .;git commit -m "Update dotfiles";git push"
+alias readd="chezmoi re-add; cd '$(chezmoi source-path)';git add .;git commit -m 'Update dotfiles';git push"
 
 # Use nvim instead of vim
 alias vim="nvim"
@@ -108,6 +108,10 @@ alias ledcontroller="ssh christopherkleiner@chris-server.local -t '/usr/local/sb
 ### Other configuration
 # Disable the fish greeting
 set fish_greeting
+
+# Disable macos window borders
+defaults write -g NSConvolutionOverride1 -float 1
+
 
 ### Dracula Color Theme
 set -l foreground f8f8f2

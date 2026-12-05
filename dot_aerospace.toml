@@ -82,7 +82,7 @@ gaps.inner.horizontal = 9
 gaps.inner.vertical =   9
 gaps.outer.left =       9
 gaps.outer.bottom =     9
-gaps.outer.top =        45
+gaps.outer.top =        50
 gaps.outer.right =      9
 
 # 'main' binding mode declaration
@@ -214,3 +214,7 @@ run = 'move-node-to-workspace 4'
 [[on-window-detected]]
 if.app-id = 'com.apple.Safari.WebApp.5EDC0E45-E65F-4C39-9347-E8F62EAF034B'
 run = 'move-node-to-workspace 4'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Safari.WebApp.F6D41DDF-F3C3-4FAD-AB3A-BAF5D6EE5EC8'
+run = 'move-node-to-workspace 3'

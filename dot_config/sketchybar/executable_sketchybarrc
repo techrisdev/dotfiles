@@ -47,7 +47,7 @@ sketchybar --add item cpu_temp right \
 #                  topmost=on corner_radius=12
 
 sketchybar --bar position=top height=38 color=0xff434c5e blur_radius=0 \
-                 shadow=off sticky=on padding_left=6 padding_right=6 \
+                 shadow=off sticky=on padding_left=10 padding_right=10 margin=10 y_offset=6 \
                  topmost=on corner_radius=12
 
 sketchybar --default updates=when_shown \
