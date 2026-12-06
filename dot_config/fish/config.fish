@@ -110,7 +110,6 @@ alias ledcontroller="ssh christopherkleiner@chris-server.local -t '/usr/local/sb
 set fish_greeting
 
 # Disable macos window borders
-defaults write -g NSConvolutionOverride1 -float 1
 
 
 ### Dracula Color Theme

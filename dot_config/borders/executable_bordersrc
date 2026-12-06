@@ -1,0 +1,11 @@
+#!/bin/bash
+
+options=(
+    style=square
+    width=5.0
+    hidpi=on
+    active_color=0xff88c0d0
+    inactive_color=0xff3b4252
+)
+
+ /opt/homebrew/bin/borders "${options[@]}"

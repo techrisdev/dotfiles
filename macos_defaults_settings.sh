@@ -48,6 +48,10 @@ defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 # KEYBOARD
 # ==============================================================================
 
+# navigate with tab
+defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
+
+
 # Disable press-and-hold accent menu (enables key repeat)
 defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
 # ==============================================================================
@@ -70,10 +74,6 @@ defaults write NSGlobalDomain AppleShowScrollBars -string "Always"
 
 # Window corner radius
 defaults write -g NSConvolutionOverride1 -float 1
-
-# navigate with tab
-defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
-
 
 # ==============================================================================
 # RESTART AFFECTED SERVICES

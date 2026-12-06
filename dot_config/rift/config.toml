@@ -3,7 +3,7 @@
 animate = true
 animation_duration = 0.2
 focus_follows_mouse = false
-mouse_follows_focus = false
+mouse_follows_focus = true
 hot_reload = true
 
 # Keep the space active and managed by Rift.
@@ -11,8 +11,9 @@ default_disable = false
 
 # Start SketchyBar workspace event listener.
 run_on_start = [
-  "/opt/homebrew/bin/rift-cli subscribe cli --event workspace_changed --command /bin/sh --args -c --args '/opt/homebrew/bin/sketchybar --trigger rift_workspace_changed RIFT_WORKSPACE_NAME=\"$RIFT_WORKSPACE_NAME\"'"
+  "/opt/homebrew/bin/rift-cli subscribe cli --event workspace_changed --command /bin/sh --args -c --args '/opt/homebrew/bin/sketchybar --trigger rift_workspace_changed RIFT_WORKSPACE_NAME=\"$RIFT_WORKSPACE_NAME\"'",
 ]
+animation_easing = "ease_in_sine"
 
 [settings.layout]
 mode = "bsp"
@@ -100,7 +101,7 @@ app_rules = [
 "Alt + Tab" = "switch_to_last_workspace"
 
 # Fullscreen
-"Alt + Shift + F" = "toggle_fullscreen"
+"Alt + Shift + F" = "toggle_fullscreen_within_gaps"
 
 # Service mode
 "Alt + Shift + Semicolon" = { binding_mode = "service" }
