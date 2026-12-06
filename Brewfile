@@ -1,6 +1,6 @@
 tap "acsandmann/tap"
 tap "driceroland/tap"
-tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae"
+tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae", trusted: true
 tap "fif7y/tap", trusted: { casks: ["pelmet"] }
 tap "joncrangle/tap", trusted: true
 tap "luxmentis/tap", "https://codeberg.org/luxmentis/homebrew-tap", trusted: true
@@ -142,6 +142,8 @@ brew "zsh-completions"
 brew "zsh-syntax-highlighting"
 # Tiling window manager for macOS
 brew "acsandmann/tap/rift", trusted: true
+# A window border system for macOS
+brew "felixkratz/formulae/borders"
 # Custom macOS statusbar with shell plugin, interaction and graph support
 brew "felixkratz/formulae/sketchybar", trusted: true
 # Simple system stats event provider for SketchyBar
