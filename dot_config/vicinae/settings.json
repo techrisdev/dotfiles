@@ -1,0 +1,49 @@
+// This configuration is merged with the default vicinae configuration file, which you can obtain by running the `vicinae config default` command.
+// Every item defined in this file takes precedence over the values defined in the default config or any other imported file.
+//
+// You can make manual edits to this file, however you should keep in mind that this file may be written to by vicinae when a configuration change is made through the GUI.
+// When that happens, any custom comments or formatting will be lost.
+//
+// If you want to maintain a configuration file with your own comments and formatting, you should create a separate file and add it to the 'imports' array.
+//
+// Learn more about configuration at https://docs.vicinae.com/config
+
+{
+   "$schema": "https://vicinae.com/schemas/config.json",
+   "close_on_focus_loss": true,
+   "escape_key_behavior": "close_window",
+   "search_files_in_root": true,
+   "font": {
+      "normal": {
+         "family": "JetBrainsMono Nerd Font"
+      }
+   },
+   "theme": {
+      "dark": {
+         "name": "nord"
+      }
+   },
+   "telemetry": {
+      "system_info": false
+   },
+   "launcher_window": {
+      "rounding": 0,
+      "opacity": 0.7,
+      "compact_mode": {
+         "enabled": true
+      },
+      "material": "liquid_glass"
+   },
+   "providers": {
+      "apple-shortcuts": {
+         "entrypoints": {
+            "0FEE6683-3F8E-4920-B7A1-C30DA57FBCB4": {
+               "enabled": true
+            },
+            "155931A1-FE38-4F76-AB7C-7B76D0F9CB15": {
+               "enabled": true
+            }
+         }
+      }
+   }
+}

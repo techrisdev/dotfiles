@@ -1,0 +1,117 @@
+
+[settings]
+animate = true
+animation_duration = 0.2
+focus_follows_mouse = false
+mouse_follows_focus = false
+hot_reload = true
+
+# Keep the space active and managed by Rift.
+default_disable = false
+
+# Start SketchyBar workspace event listener.
+run_on_start = [
+  "/opt/homebrew/bin/rift-cli subscribe cli --event workspace_changed --command /bin/sh --args -c --args '/opt/homebrew/bin/sketchybar --trigger rift_workspace_changed RIFT_WORKSPACE_NAME=\"$RIFT_WORKSPACE_NAME\"'"
+]
+
+[settings.layout]
+mode = "bsp"
+
+# Equivalent to your AeroSpace inner gaps.
+[settings.layout.gaps.inner]
+horizontal = 9.0
+vertical = 9.0
+
+# Equivalent to your AeroSpace outer gaps.
+[settings.layout.gaps.outer]
+left = 9.0
+right = 9.0
+bottom = 9.0
+top = 50.0
+
+[virtual_workspaces]
+default_workspace_count = 4
+default_workspace = 0
+workspace_names = ["Browser", "Coding", "Music", "Chat"]
+
+# Application assignments
+app_rules = [
+  { app_id = "com.officecommun.search", workspace = 0 },
+
+  { app_id = "dev.zed.Zed", workspace = 1 },
+  { app_id = "net.kovidgoyal.kitty", workspace = 1 },
+
+  { app_id = "com.apple.Music", workspace = 2 },
+
+  { app_id = "com.apple.Safari.WebApp.642CA514-3846-48A1-BD99-57458369333D", workspace = 3 },
+  { app_id = "com.apple.Safari.WebApp.5EDC0E45-E65F-4C39-9347-E8F62EAF034B", workspace = 3 },
+  { app_id = "com.apple.Safari.WebApp.F6D41DDF-F3C3-4FAD-AB3A-BAF5D6EE5EC8", workspace = 2 },
+]
+
+[keys]
+
+# Space activation
+"Alt + Z" = "toggle_space_activated"
+
+# Layout
+"Alt + Slash" = "toggle_orientation"
+"Alt + Comma" = "toggle_stack"
+
+# Focus navigation
+"Alt + H" = { move_focus = "left" }
+"Alt + J" = { move_focus = "down" }
+"Alt + K" = { move_focus = "up" }
+"Alt + L" = { move_focus = "right" }
+
+# Move windows
+"Alt + Shift + H" = { move_node = "left" }
+"Alt + Shift + J" = { move_node = "down" }
+"Alt + Shift + K" = { move_node = "up" }
+"Alt + Shift + L" = { move_node = "right" }
+
+# Resize
+"Alt + Minus" = { resize_window_shrink = "smart" }
+"Alt + Equal" = { resize_window_grow = "smart" }
+
+# Workspace switching
+"Alt + 1" = { switch_to_workspace = 0 }
+"Alt + 2" = { switch_to_workspace = 1 }
+"Alt + 3" = { switch_to_workspace = 2 }
+"Alt + 4" = { switch_to_workspace = 3 }
+
+# Workspace aliases
+"Alt + B" = { switch_to_workspace = 0 }
+"Alt + Enter" = { switch_to_workspace = 1 }
+"Alt + M" = { switch_to_workspace = 2 }
+"Alt + D" = { switch_to_workspace = 3 }
+
+# Move window to workspace
+"Alt + Shift + 1" = { move_window_to_workspace = 0 }
+"Alt + Shift + 2" = { move_window_to_workspace = 1 }
+"Alt + Shift + 3" = { move_window_to_workspace = 2 }
+"Alt + Shift + 4" = { move_window_to_workspace = 3 }
+
+"Alt + Shift + B" = { move_window_to_workspace = 0 }
+"Alt + Shift + Enter" = { move_window_to_workspace = 1 }
+"Alt + Shift + M" = { move_window_to_workspace = 2 }
+"Alt + Shift + D" = { move_window_to_workspace = 3 }
+
+# Previous workspace
+"Alt + Tab" = "switch_to_last_workspace"
+
+# Fullscreen
+"Alt + Shift + F" = "toggle_fullscreen"
+
+# Service mode
+"Alt + Shift + Semicolon" = { binding_mode = "service" }
+
+[binding_modes.service]
+"Escape" = { binding_mode = "default" }
+"R" = "balance"
+"F" = "toggle_window_floating"
+
+"Alt + Shift + H" = { join_window = "left" }
+"Alt + Shift + J" = { join_window = "down" }
+"Alt + Shift + K" = { join_window = "up" }
+"Alt + Shift + L" = { join_window = "right" }
+

@@ -7,6 +7,7 @@ tap "nikitabobko/tap"
 tap "xykong/tap"
 # JSON parser for C
 brew "json-c"
+brew "jq"
 # Cryptography and SSL/TLS Toolkit
 brew "openssl@4"
 # C library implementing the SSH2 protocol
@@ -174,7 +175,7 @@ cask "mullvad-vpn"
 # Finds large, unwanted files and deletes them
 cask "omnidisksweeper"
 # Control your tools with a few keystrokes
-cask "raycast"
+cask "vicinae"
 # Move and resize windows using keyboard shortcuts or snap areas
 cask "rectangle"
 # Browser with nothing in the way

@@ -63,8 +63,8 @@ sketchybar --default updates=when_shown \
 BUBBLE=(background.color=$BG1 background.corner_radius=$PILL_R background.height=$PILL_H
         background.border_color=0xff4c566a background.border_width=1 background.drawing=on)
 
-# ── AeroSpace Workspaces ──────────────────────────────────
-sketchybar --add event aerospace_workspace_change
+# ── Rift Workspaces ──────────────────────────────────────
+sketchybar --add event rift_workspace_changed
 
 WORKSPACE_ICONS=("󰈹" "" "󰝚" "󰭹")
 
@@ -81,18 +81,17 @@ for i in 1 2 3 4; do
                          background.corner_radius=7 \
                          background.height=20 \
                          background.drawing=off \
-                         click_script="/opt/homebrew/bin/aerospace workspace $i"
+                         click_script="/opt/homebrew/bin/rift-cli execute workspace switch $INDEX"
 done
 
 sketchybar --set ws.1 padding_left=6 --set ws.4 padding_right=6
 
-sketchybar --add bracket workspaces ws.1 ws.2 ws.3 ws.4 \
-           --set workspaces "${BUBBLE[@]}"
+sketchybar --add bracket workspaces ws.1 ws.2 ws.3 ws.4
 
 sketchybar --add item ws.ctl left \
            --set ws.ctl drawing=off updates=on \
-                       script="$PLUGIN_DIR/aerospace.sh" \
-           --subscribe ws.ctl aerospace_workspace_change system_woke
+                        script="$PLUGIN_DIR/rift.sh" \
+           --subscribe ws.ctl rift_workspace_changed system_woke
 
 # Abstand zwischen Workspaces- und App-Bubble
 sketchybar --add item gap.l left --set gap.l width=6 icon.drawing=off label.drawing=off
@@ -145,7 +144,7 @@ sketchybar --set wifi      click_script="$PLUGIN_DIR/wifi_popup.sh" \
            --set volume    click_script="$PLUGIN_DIR/volume_popup.sh" \
            --set battery   click_script="$PLUGIN_DIR/battery_popup.sh" \
            --set clock     click_script="$PLUGIN_DIR/calendar_popup.sh" \
-           --set front_app click_script='/opt/homebrew/bin/aerospace window toggle-float'
+           --set front_app click_script='/opt/homebrew/bin/rift-cli execute window toggle-float'
 
 # ── WLAN-Popup (Liste der Netze) ────────────────────────────
 sketchybar --set wifi popup.align=right popup.y_offset=4 \
@@ -196,9 +195,9 @@ sketchybar --remove status \
 
 # ── Tray: Apps im Hintergrund (BTT, Telegram ohne Fenster …) ──
 #sketchybar --add item tray.ctl right \
-           --set tray.ctl drawing=off updates=on update_freq=10 script="$PLUGIN_DIR/tray.sh" \
-           --subscribe tray.ctl front_app_switched system_woke aerospace_workspace_change
-rm -f /tmp/sketchybar-tray-list
+#           --set tray.ctl drawing=off updates=on update_freq=10 script="$PLUGIN_DIR/tray.sh" \
+#           --subscribe tray.ctl front_app_switched system_woke aerospace_workspace_change
+#rm -f /tmp/sketchybar-tray-list
 
 # ── Power-Menü (ganz rechts außen) ──────────────────────────
 sketchybar --add item gap.pw right --set gap.pw width=6 icon.drawing=off label.drawing=off \
