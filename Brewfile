@@ -1,3 +1,4 @@
+tap "acsandmann/tap"
 tap "driceroland/tap"
 tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae"
 tap "fif7y/tap", trusted: { casks: ["pelmet"] }
@@ -7,7 +8,6 @@ tap "nikitabobko/tap"
 tap "xykong/tap"
 # JSON parser for C
 brew "json-c"
-brew "jq"
 # Cryptography and SSL/TLS Toolkit
 brew "openssl@4"
 # C library implementing the SSH2 protocol
@@ -16,8 +16,6 @@ brew "libssh2"
 brew "aria2"
 # MPEG-4 command-line tool
 brew "atomicparsley"
-# Bourne-Again SHell, a UNIX command interpreter
-brew "bash"
 # Get/set bluetooth power and discoverable state
 brew "blueutil"
 # GNU File, Shell, and Text utilities
@@ -28,6 +26,8 @@ brew "libidn2"
 brew "cask"
 # Mozilla CA bundle for Python
 brew "certifi"
+# Manage your dotfiles across multiple diverse machines, securely
+brew "chezmoi"
 # Audio codec
 brew "opus"
 # SDL2 compatibility layer that uses SDL3 behind the scenes
@@ -60,10 +60,14 @@ brew "glow"
 brew "htop"
 # CLI tool for searching and downloading app packages from the iOS App Store
 brew "ipatool"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
 # BSD-style licensed readline alternative
 brew "libedit"
 # Asynchronous event library
 brew "libevent"
+# System information fetcher, with an emphasis on performance and minimalism
+brew "macchina"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
 # Quickly generate a temporary email address
@@ -88,6 +92,8 @@ brew "portmidi"
 brew "protobuf"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.15"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
 # SDL2 graphics drawing primitives and other support functions
 brew "sdl2_gfx"
 # Library for loading images as SDL surfaces and textures
@@ -134,18 +140,22 @@ brew "zsh-autosuggestions"
 brew "zsh-completions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
+# Tiling window manager for macOS
+brew "acsandmann/tap/rift", trusted: true
 # Custom macOS statusbar with shell plugin, interaction and graph support
 brew "felixkratz/formulae/sketchybar", trusted: true
 # Simple system stats event provider for SketchyBar
 brew "joncrangle/tap/sketchybar-system-stats"
 # A simpler way to build, run, debug and test Xcode apps from the command line
 brew "luxmentis/tap/xcede"
-# AeroSpace is an i3-like tiling window manager for macOS
-cask "nikitabobko/tap/aerospace", trusted: true
 # Menu bar tool to limit maximum charging percentage
 cask "aldente"
 # Control Apple TV from your desktop
 cask "atv-remote"
+# Open source desktop password manager with encrypted vault and autofilling
+cask "bitwarden"
+# Native GUI for Homebrew casks
+cask "caskhub"
 # Tool to show live information about the batteries in various devices
 cask "coconutbattery"
 # Tool to run Windows software
@@ -156,8 +166,14 @@ cask "deckcraft"
 cask "dimble"
 # Markdown previews in Finder QuickLook with diagrams and math
 cask "xykong/tap/flux-markdown", trusted: true
+# Fira patched with Nerd Fonts developer icons
+cask "font-fira-mono-nerd-font"
+# Hack patched with Nerd Fonts developer icons
+cask "font-hack-nerd-font"
 # JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Meslo LG patched with Nerd Fonts developer icons
+cask "font-meslo-lg-nerd-font"
 # Application icon font for SketchyBar
 cask "font-sketchybar-app-font"
 # Web browser
@@ -174,8 +190,6 @@ cask "monitorcontrol"
 cask "mullvad-vpn"
 # Finds large, unwanted files and deletes them
 cask "omnidisksweeper"
-# Control your tools with a few keystrokes
-cask "vicinae"
 # Move and resize windows using keyboard shortcuts or snap areas
 cask "rectangle"
 # Browser with nothing in the way
@@ -190,6 +204,8 @@ cask "stats"
 cask "terminal-browser"
 # Easy to use text extraction tool
 cask "trex"
+# Application launcher and command palette
+cask "vicinae"
 # Multimedia player
 cask "vlc"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
