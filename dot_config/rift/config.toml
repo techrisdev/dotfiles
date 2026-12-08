@@ -1,8 +1,8 @@
 
 [settings]
 animate = true
-animation_duration = 0.2
-focus_follows_mouse = false
+animation_duration = 0.3
+focus_follows_mouse = true
 mouse_follows_focus = true
 hot_reload = true
 
@@ -37,16 +37,16 @@ workspace_names = ["Browser", "Coding", "Music", "Chat"]
 
 # Application assignments
 app_rules = [
-  { app_id = "com.officecommun.search", workspace = 0 },
+  { app_id = "com.officecommun.search", workspace = 0, focus=true },
 
-  { app_id = "dev.zed.Zed", workspace = 1 },
-  { app_id = "net.kovidgoyal.kitty", workspace = 1 },
+  { app_id = "dev.zed.Zed", workspace = 1, focus=true },
+  { app_id = "net.kovidgoyal.kitty", workspace = 1, focus=true },
 
-  { app_id = "com.apple.Music", workspace = 2 },
+  { app_id = "com.apple.Music", workspace = 2, focus=true },
 
-  { app_id = "com.apple.Safari.WebApp.642CA514-3846-48A1-BD99-57458369333D", workspace = 3 },
-  { app_id = "com.apple.Safari.WebApp.5EDC0E45-E65F-4C39-9347-E8F62EAF034B", workspace = 3 },
-  { app_id = "com.apple.Safari.WebApp.F6D41DDF-F3C3-4FAD-AB3A-BAF5D6EE5EC8", workspace = 2 },
+  { app_id = "com.apple.Safari.WebApp.642CA514-3846-48A1-BD99-57458369333D", workspace = 3, focus=true },
+  { app_id = "com.apple.Safari.WebApp.5EDC0E45-E65F-4C39-9347-E8F62EAF034B", workspace = 3, focus=true },
+  { app_id = "com.apple.Safari.WebApp.F6D41DDF-F3C3-4FAD-AB3A-BAF5D6EE5EC8", workspace = 2, focus=true },
 ]
 
 [keys]

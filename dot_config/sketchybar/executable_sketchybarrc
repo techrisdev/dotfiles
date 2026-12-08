@@ -113,6 +113,19 @@ sketchybar --add item control_center right \
 
 sketchybar --add item gap.cc right --set gap.cc width=4 icon.drawing=off label.drawing=off
 
+# Do Not Disturb (in der Status-Bubble, links von Bluetooth)
+
+# Do Not Disturb (in der Status-Bubble, links von Bluetooth)
+sketchybar --add item dnd right \
+           --set dnd icon="󰖔" \
+                     icon.font="JetBrainsMono Nerd Font Mono:Regular:16.0" \
+                     icon.color=$FG \
+                     icon.padding_left=10 icon.padding_right=4 \
+                     label.drawing=off \
+                     updates=on update_freq=5 \
+                     script="$PLUGIN_DIR/dnd.sh" \
+                     click_script="$PLUGIN_DIR/dnd.sh toggle"
+
 # Uhr als eigene Bubble
 sketchybar --add item clock right \
            --set clock update_freq=10 icon=󰥔 icon.color=$AQUA \
@@ -190,7 +203,7 @@ popup_style bluetooth
 
 # Status-Bubble neu bilden, damit Bluetooth mit drin ist
 sketchybar --remove status \
-           --add bracket status bluetooth wifi volume battery \
+           --add bracket status dnd bluetooth wifi volume battery \
            --set status "${BUBBLE[@]}"
 
 # ── Tray: Apps im Hintergrund (BTT, Telegram ohne Fenster …) ──
@@ -220,10 +233,9 @@ sketchybar --move battery   after gap.pw \
            --move volume    after battery \
            --move wifi      after volume \
            --move bluetooth after wifi \
-           --move gap.r     after bluetooth \
+           --move dnd       after bluetooth \
+           --move gap.r     after dnd \
            --move clock     after gap.r
-
-
 
 sketchybar --add item system_stats_ctl right \
            --set system_stats_ctl drawing=off \

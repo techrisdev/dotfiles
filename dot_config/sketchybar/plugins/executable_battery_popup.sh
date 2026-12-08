@@ -36,8 +36,9 @@ fill() {
   fi
   [ -n "$CYCLES" ] && popup_row battery cyc 󰑓 "Ladezyklen: $CYCLES"
   [ -n "$HEALTH" ] && popup_row battery hl 󰓅 "Zustand: $HEALTH der Originalkapazität"
-  popup_row battery set 󰒓 "Batterie-Einstellungen …" \
-    "$SELF close; open 'x-apple.systempreferences:com.apple.Battery-Settings.extension'" $GRAY
+  # AlDente has to be installed!
+  popup_row battery set 󰒓 "Set charge limit…" \
+    "$SELF close; open -a AlDente" $GRAY
 }
 
 case "$1" in

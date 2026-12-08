@@ -306,3 +306,12 @@ api.nvim_create_autocmd({ "InsertLeave", "TextChanged" }, {
     end
   end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "markdown",
+    callback = function()
+        require("cmp").setup.buffer({
+            enabled = false,
+        })
+    end,
+})
