@@ -54,7 +54,7 @@ alias rm='rm -i'
 
 # Chezmoi dotfiles updating
 #
-alias readd="chezmoi re-add; cd '$(chezmoi source-path)';git add .;git commit -m 'Update dotfiles';git push"
+alias readd="set CURRDIRR '$(pwd)'; chezmoi re-add; cd '$(chezmoi source-path)';git add .;git commit -m 'Update dotfiles';git push; cd $CURRDIRR"
 
 # Use nvim instead of vim
 alias vim="nvim"
