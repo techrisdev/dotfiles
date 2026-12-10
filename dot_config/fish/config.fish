@@ -59,6 +59,9 @@ alias readd="set CURRDIRR '$(pwd)'; chezmoi re-add; cd '$(chezmoi source-path)';
 # Use nvim instead of vim
 alias vim="nvim"
 
+# Btop instead of htop
+alias htop='btop'
+
 # Use ls -a always
 alias ls="gls -alh --color=always --group-directories-first"
 
@@ -81,7 +84,7 @@ end
 
 # Package Manager
 #alias update='sudo port selfupdate; sudo port upgrade outdated; sudo port uninstall inactive'
-alias update='brew upgrade; brew cleanup'
+alias update='brew update; brew upgrade; brew cleanup'
 
 # Memory and Swap usage
 alias mem='top -l 1 -s 0 | grep PhysMem'

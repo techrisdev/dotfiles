@@ -69,7 +69,7 @@ def process(url, podcast, args, out_dir):
         target = out_dir / f"{name} [{info['id']}].m4a" if (out_dir / f"{name}.m4a").exists() else out_dir / f"{name}.m4a"
 
         encoded = tmp / "out.m4a"
-        cmd = ["-i", audio, "-vn", "-c:a", "aac", "-b:a", "64k" if args.mono else "96k",
+        cmd = ["-i", audio, "-vn", "-c:a", "aac", "-b:a", "64k" if args.mono else "128k",
                "-ar", "44100", "-ac", "1" if args.mono else "2"]
         if args.normalize:
             cmd += ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11"]

@@ -1,191 +1,107 @@
-<div align="center">
-<p>
-    <a>
-      <img alt="Linux" src="https://img.shields.io/badge/Linux-%23.svg?style=flat-square&logo=linux&color=FCC624&logoColor=black" />
-    </a>
-    <a>
-      <img alt="macOS" src="https://img.shields.io/badge/macOS-%23.svg?style=flat-square&logo=apple&color=000000&logoColor=white" />
-    </a>
-    <a>
-      <img alt="Windows" src="https://img.shields.io/badge/Windows-%23.svg?style=flat-square&logo=windows&color=0078D6&logoColor=white" />
-    </a>
-    <a href="https://github.com/neovim/neovim/releases/tag/stable">
-      <img src="https://img.shields.io/badge/Neovim-0.12.5-blueviolet.svg?style=flat-square&logo=Neovim&logoColor=green" alt="Neovim minimum version"/>
-    </a>
-    <a href="https://github.com/jdhao/nvim-config/graphs/commit-activity">
-      <img src="https://img.shields.io/github/commit-activity/m/jdhao/nvim-config?style=flat-square" />
-    </a>
-    <a href="https://github.com/jdhao/nvim-config/graphs/contributors">
-      <img src="https://img.shields.io/github/contributors/jdhao/nvim-config?style=flat-square" />
-    </a>
-    <a href="https://github.com/jdhao/nvim-config/blob/main/LICENSE">
-      <img src="https://img.shields.io/github/license/jdhao/nvim-config?style=flat-square&logo=GNU&label=License" alt="License"/>
-    </a>
-    <a href="https://deepwiki.com/jdhao/nvim-config">
-      <img src="https://deepwiki.com/badge.svg" alt="deepwiki"/>
-    </a>
-</p>
-</div>
+# Nord Neovim configuration for macOS + Kitty
 
-# Introduction
+A fresh, modular Neovim configuration inspired by the supplied Zed settings.
+It uses Nord colors, transparent editor backgrounds (Kitty supplies the actual
+transparency/blur), JetBrainsMono Nerd Font, Fish as the shell, native LSP,
+completion, project navigation, Git, debugging, Swift tasks, and local Ollama
+through Avante.
 
-This repo hosts my Nvim configuration for Linux, macOS, and Windows.
-`init.lua` is the config entry point for terminal Nvim,
-and `ginit.vim` is the additional config file for [GUI client of Nvim](https://github.com/neovim/neovim/wiki/Related-projects#gui).
+## Requirements
 
-My configurations are heavily documented to make it as clear as possible.
-While you can clone the whole repository and use it, it is not recommended though.
-Good configurations are personal. Everyone should have his or her unique config file.
-You are encouraged to copy from this repo the part you want and add it to your own config.
+- Neovim 0.12+ (required by the current nvim-treesitter main branch)
+- macOS with Homebrew
+- Git, `make`, `ripgrep`, `fd`, `jq`
+- Kitty with JetBrainsMono Nerd Font Mono installed
+- Fish at `/opt/homebrew/bin/fish`
+- Ollama running locally at `http://127.0.0.1:11434`
+- The model `qwen3.5:4b-mlx` available in Ollama
 
-To reduce the possibility of breakage, **this config is only maintained for [the latest nvim stable release](https://github.com/neovim/neovim/releases/tag/stable).
-No effort is spent on maintaining backward compatibility.**
+Recommended dependencies:
 
-# Install and setup
+```sh
+brew install neovim git ripgrep fd jq make lazygit stylua prettierd black isort shfmt clang-format swiftformat tree-sitter-cli
+```
 
-See [doc here](docs/README.md) on how to install Nvim's dependencies, Nvim itself,
-and how to set up on different platforms (Linux, macOS, and Windows).
+Install language servers through Mason on first launch. `sourcekit-lsp` should
+be provided by your Swift toolchain/Xcode installation. Java uses the JDTLS
+package installed by Mason and the Homebrew OpenJDK path configured in
+`lua/plugins/lsp.lua`.
 
-# Features #
+## Install safely
 
-+ Plugin management via [Lazy.nvim](https://github.com/folke/lazy.nvim).
-+ Code, snippet, word auto-completion via [nvim-cmp](https://github.com/hrsh7th/nvim-cmp).
-+ Language server protocol (LSP) support via [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig).
-+ Git integration via [vim-fugitive](https://github.com/tpope/vim-fugitive).
-+ Better escaping from insert mode via [better-escape.vim](https://github.com/nvim-zh/better-escape.vim).
-+ Ultra-fast project-wide fuzzy searching via [fzf-lua](https://github.com/ibhagwan/fzf-lua).
-+ Faster code commenting via [vim-commentary](https://github.com/tpope/vim-commentary).
-+ Faster matching pair insertion and jump via [nvim-autopairs](https://github.com/windwp/nvim-autopairs).
-+ Smarter and faster matching pair management (add, replace or delete) via [vim-sandwich](https://github.com/machakann/vim-sandwich).
-+ Fast buffer jump via [hop.nvim](https://github.com/smoka7/hop.nvim).
-+ Powerful snippet insertion via [Ultisnips](https://github.com/SirVer/ultisnips).
-+ Beautiful statusline via [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim).
-+ File tree explorer via [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua).
-+ Better quickfix list with [nvim-bqf](https://github.com/kevinhwang91/nvim-bqf).
-+ Show search index and count with [nvim-hlslens](https://github.com/kevinhwang91/nvim-hlslens).
-+ User-defined mapping hint via [which-key.nvim](https://github.com/folke/which-key.nvim).
-+ Asynchronous code execution via [asyncrun.vim](https://github.com/skywind3000/asyncrun.vim).
-+ Code highlighting via [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter).
-+ Code editing using true nvim inside browser via [firenvim](https://github.com/glacambre/firenvim).
-+ Beautiful colorscheme via [sainnhe/gruvbox-material](https://github.com/sainnhe/gruvbox-material) and other colorschemes.
-+ Markdown previewing via [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim)
-+ LaTeX editing and previewing via [vimtex](https://github.com/lervag/vimtex)
-+ Animated GUI style notification via [nvim-notify](https://github.com/rcarriga/nvim-notify).
-+ Symbol outline via [aerial.nvim](https://github.com/stevearc/aerial.nvim).
-+ Code folding with [nvim-ufo](https://github.com/kevinhwang91/nvim-ufo) and [statuscol.nvim](https://github.com/luukvbaal/statuscol.nvim)
-+ ......
+Back up your current configuration first:
 
-# UI Demo
+```sh
+mv ~/.config/nvim ~/.config/nvim.backup.$(date +%Y%m%d-%H%M%S)
+```
 
-For more UI demos, check [here](https://github.com/jdhao/nvim-config/issues/15).
+Unzip this archive, then copy the contents of its `nvim` directory to
+`~/.config/nvim`. The archive contains the config directory as `nvim/`.
 
-## File fuzzy finding using fzf-lua
+Start Neovim:
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/3199e35d-121a-487b-bfd1-58eb69b0b48a" width="800">
-</p>
+```sh
+nvim
+```
 
-## Code autocompletion with nvim-cmp
+Lazy.nvim bootstraps itself and installs plugins. Then run:
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/16662357/128590006-0fc1451f-fac1-49b2-bb95-8aba21bfa44e.gif" width="800">
-</p>
+```vim
+:checkhealth
+:Mason
+:TSUpdate
+```
 
-## Git add, commit and push via fugitive.vim
+## Main keymaps
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/16662357/128590833-aaa05d53-19ef-441d-a5a9-ba1bbd3936c1.gif" width="800">
-</p>
+Leader is Space.
 
-## Cursor jump via hop.nvim
+| Shortcut | Action |
+|---|---|
+| Ctrl+Shift+B | Run `swift build` in the nearest Swift package |
+| Ctrl+Shift+R | Run `swift run` in the nearest Swift package |
+| Ctrl+Shift+I | Indent current line / visual selection |
+| Ctrl+Shift+N | New empty buffer |
+| Space+A A | Ask local Ollama via Avante |
+| Space+A T | Toggle Avante panel |
+| Space+A E | AI edit selection |
+| Space+E | Toggle Neo-tree |
+| Space+F F | Find files |
+| Space+F G | Search project text |
+| Space+G G | Lazygit |
+| Space+C A | LSP code action |
+| Space+R N | Rename symbol |
+| Space+C F | Format current buffer |
+| F5 / F10 / F11 / F12 | Debug continue / step over / into / out |
 
-Go to a string starting with `se`
+**Modified Control keys:** Ctrl+Shift combinations depend on Kitty's keyboard
+protocol support and the installed Neovim version. If a mapping is not detected,
+run `:verbose nmap <C-S-b>` and test Kitty's key reporting before changing the
+mapping. The Space leader alternatives can be added if needed.
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/16662357/139459219-8a7e6ac4-1d24-4008-a370-b56773d7cb85.gif" width="800">
-</p>
+## Notes and limitations
 
-## GUI-style notification with nvim-notify
+- The editor background is transparent (`bg=none`). Set Kitty's background
+  opacity/blur in Kitty itself; Neovim cannot create macOS window blur.
+- Markdown auto-format-on-save is intentionally disabled, matching the prior
+  preference. LSP and diagnostics can still work in Markdown if configured.
+- Swift build/run shortcuts require a `Package.swift` in the current directory
+  or a parent directory.
+- Swift formatting uses `swiftformat` if installed.
+- Swift debugging requires `lldb-dap` from Xcode/Command Line Tools. The config
+  attempts to find it with `xcrun -f lldb-dap`.
+- Avante is configured for local Ollama only. It does not use OmniRoute or any
+  cloud API. Agentic tool-calling depends on the model's Ollama capabilities;
+  if `qwen3.5:4b-mlx` cannot use tools reliably, use Avante chat/edit mode or a
+  local model with stronger tool-call support.
+- Java runtime path is set to `/opt/homebrew/opt/openjdk`, matching the supplied
+  Zed settings. Change `JavaSE-25` in `lua/plugins/lsp.lua` if your installed
+  JDK major version differs.
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/16662357/128589873-aadb8264-1098-4834-9876-fa66a309be05.gif" width="800">
-</p>
+## Useful commands
 
-## code folding with nvim-ufo and statuscol.nvim
-
-<p align="center">
-<img src="https://github.com/user-attachments/assets/a01a56b2-7c91-43de-b305-f2fbaa81dcec" width="800">
-</p>
-
-# Shortcuts
-
-Some of the shortcuts I use frequently are listed here. In the following shortcuts, `<leader>` represents ASCII character `,`.
-
-| Shortcut          | Mode          | platform        | Description                                                              |
-|-------------------|---------------|-----------------|--------------------------------------------------------------------------|
-| `<leader>ff`      | Normal        | Linux/macOS/Win | Fuzzy file searching in a floating window                                |
-| `<leader>fh`      | Normal        | Linux/macOS/Win | Fuzzy help file grepping in a floating window                            |
-| `<leader>fg`      | Normal        | Linux/macOS/Win | Fuzzy project-wide grepping in a floating window                         |
-| `<leader>ft`      | Normal        | Linux/macOS/Win | Fuzzy buffer tag searching in a floating window                          |
-| `<leader>fb`      | Normal        | Linux/macOS/Win | Fuzzy buffer switching in a floating window                              |
-| `<leader><Space>` | Normal        | Linux/macOS/Win | Remove trailing white spaces                                             |
-| `<leader>v`       | Normal        | Linux/macOS/Win | Reselect last pasted text                                                |
-| `<leader>ev`      | Normal        | Linux/macOS/Win | Edit Nvim config in a new tabpage                                        |
-| `<leader>sv`      | Normal        | Linux/macOS/Win | Reload Nvim config                                                       |
-| `<leader>q`       | Normal        | Linux/macOS/Win | Quit current window                                                      |
-| `<leader>Q`       | Normal        | Linux/macOS/Win | Quit all window and close Nvim                                           |
-| `<leader>w`       | Normal        | Linux/macOS/Win | Save current buffer content                                              |
-| `<leader>y`       | Normal        | Linux/macOS/Win | Copy the content of entire buffer to default register                    |
-| `<leader>cl`      | Normal        | Linux/macOS/Win | Toggle cursor column                                                     |
-| `<leader>cd`      | Normal        | Linux/macOS/Win | Change current working directory to to the dir of current buffer         |
-| `<space>t`        | Normal        | Linux/macOS/Win | Toggle tag window (show project tags in the right window)                |
-| `<leader>gs`      | Normal        | Linux/macOS/Win | Show Git status result                                                   |
-| `<leader>gw`      | Normal        | Linux/macOS/Win | Run Git add for current file                                             |
-| `<leader>gc`      | Normal        | Linux/macOS/Win | Run git commit                                                           |
-| `<leader>gpl`     | Normal        | Linux/macOS/Win | Run git pull                                                             |
-| `<leader>gpu`     | Normal        | Linux/macOS/Win | Run git push                                                             |
-| `<leader>gbd`     | Normal        | Linux/macOS/Win | Delete a branch                                                          |
-| `<leader>gbn`     | Normal        | Linux/macOS/Win | Create a new branch                                                      |
-| `<leader>gl`      | Normal/Visual | Linux/macOS/Win | Get perm link for current/visually-select lines                          |
-| `<leader>gbr`     | Normal        | macOS           | Browse current git repo in browser                                       |
-| `<leader>gb`      | Visual        | macOS           | Blame current line                                                       |
-| `<F9>`            | Normal        | Linux/macOS/Win | Compile&run current source file (for C++, LaTeX, Lua, Python)            |
-| `<F11>`           | Normal        | Linux/macOS/Win | Toggle spell checking                                                    |
-| `<F12>`           | Normal        | Linux/macOS/Win | Toggle paste mode                                                        |
-| `\x`              | Normal        | Linux/macOS/Win | Close location or quickfix window                                        |
-| `\d`              | Normal        | Linux/macOS/Win | Close current buffer and go to previous buffer                           |
-| `{count}gb`       | Normal        | Linux/macOS/Win | Go to buffer `{count}` or next buffer in the buffer list.                |
-| `{operator}iB`    | Normal        | Linux/macOS/Win | Operate in the whole buffer, `{operator}` can be `v`, `y`, `c`, `d` etc. |
-| `Alt-k`           | Normal        | Linux/macOS/Win | Move current line or selected lines up                                   |
-| `Alt-j`           | Normal        | Linux/macOS/Win | Move current line or selected lines down                                 |
-| `ctrl-u`          | Insert        | Linux/macOS/Win | Turn word under cursor to upper case                                     |
-| `ctrl-t`          | Insert        | Linux/macOS/Win | Turn word under cursor to title case                                     |
-| `jk`              | Insert        | Linux/macOS/Win | Return to Normal mode without lagging                                    |
-| `ZR`              | Normal        | Linux/macOS/Win | Restart nvim without quitting                                    |
-
-
-# Custom commands
-
-In addition to commands provided by various plugins, I have also created some custom commands for personal use.
-
-| command      | description                                                             | example                        |
-|--------------|-------------------------------------------------------------------------|--------------------------------|
-| `Redir`      | capture command output to a tabpage for easier inspection.              | `Redir hi`                     |
-| `Edit`       | edit multiple files at the same time, supports globing                  | `Edit *.vim`                   |
-| `Datetime`   | print current date and time or convert Unix time stamp to date and time | `Datetime 12345` or `Datetime` |
-| `JSONFormat` | format a JSON file                                                      | `JSONFormat`                   |
-| `CopyPath`   | copy current file path to clipboard                                     | `CopyPath relative`            |
-
-# Contributing
-
-If you find anything that needs improving, do not hesitate to point it out or create a PR.
-
-If you come across an issue, you can first use `:checkhealth` command provided by `nvim` to trouble-shoot yourself.
-Please read carefully the messages provided by health check.
-
-If you still have an issue, [open a new issue](https://github.com/jdhao/nvim-config/issues).
-
-# Further readings
-
-Some of the resources that I find helpful in mastering Nvim is documented [here](docs/nvim_resources.md).
-You may also be interested in my posts on configuring Nvim [here](https://jdhao.github.io/categories/Nvim/).
+```sh
+nvim --version
+ollama list
+ollama show qwen3.5:4b-mlx
+```
