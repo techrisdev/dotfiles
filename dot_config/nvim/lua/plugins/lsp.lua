@@ -7,7 +7,7 @@ return {
 			{
 				"mason-org/mason-lspconfig.nvim",
 				opts = {
-					ensure_installed = { "lua_ls", "jdtls", "pyright", "ts_ls", "bashls", "jsonls", "yamlls", "clangd" },
+					ensure_installed = { "lua_ls", "pyright", "ts_ls", "bashls", "jsonls", "yamlls", "clangd" },
 					automatic_enable = true,
 				},
 			},

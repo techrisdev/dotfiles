@@ -4,7 +4,7 @@ tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae", tr
 tap "fif7y/tap", trusted: { casks: ["pelmet"] }
 tap "joncrangle/tap", trusted: true
 tap "luxmentis/tap", "https://codeberg.org/luxmentis/homebrew-tap", trusted: true
-tap "nikitabobko/tap"
+tap "nikitabobko/tap", trusted: true
 tap "xykong/tap"
 # JSON parser for C
 brew "json-c"
@@ -18,6 +18,8 @@ brew "aria2"
 brew "atomicparsley"
 # Get/set bluetooth power and discoverable state
 brew "blueutil"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
+brew "btop"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
 # International domain name library (IDNA2008, Punycode and TR46)
@@ -58,6 +60,8 @@ brew "git"
 brew "glow"
 # Improved top (interactive process viewer)
 brew "htop"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
 # CLI tool for searching and downloading app packages from the iOS App Store
 brew "ipatool"
 # Lightweight and flexible command-line JSON processor
@@ -76,10 +80,14 @@ brew "mailsy"
 brew "mas"
 # UPnP IGD client library and daemon
 brew "miniupnpc"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.15"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Small build system for use with gyp or CMake
 brew "ninja"
+# Create, run, and share large language models (LLMs)
+brew "ollama"
 # Development kit for the Java programming language
 brew "openjdk"
 # Cryptography and SSL/TLS Toolkit
@@ -90,10 +98,10 @@ brew "pkgconf"
 brew "portmidi"
 # Protocol buffers (Google's data interchange format)
 brew "protobuf"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.15"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# Safe, concurrent, practical language
+brew "rust"
 # SDL2 graphics drawing primitives and other support functions
 brew "sdl2_gfx"
 # Library for loading images as SDL surfaces and textures
@@ -180,6 +188,8 @@ cask "font-meslo-lg-nerd-font"
 cask "font-sketchybar-app-font"
 # Web browser
 cask "google-chrome"
+# Keyboard customiser
+cask "karabiner-elements"
 # GPU-based terminal emulator
 cask "kitty"
 # Disk cleaner and storage analyser
