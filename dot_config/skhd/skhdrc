@@ -1,0 +1,4 @@
+# Application launcher
+cmd - return : open -a Kitty
+cmd - b : open -a Search
+cmd - e : open -a Zed

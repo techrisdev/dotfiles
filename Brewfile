@@ -1,4 +1,5 @@
 tap "acsandmann/tap"
+tap "asmvik/formulae"
 tap "driceroland/tap"
 tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae", trusted: true
 tap "fif7y/tap", trusted: { casks: ["pelmet"] }
@@ -150,6 +151,8 @@ brew "zsh-completions"
 brew "zsh-syntax-highlighting"
 # Tiling window manager for macOS
 brew "acsandmann/tap/rift", trusted: true
+# Simple hotkey-daemon for macOS.
+brew "asmvik/formulae/skhd", trusted: true
 # A window border system for macOS
 brew "felixkratz/formulae/borders"
 # Custom macOS statusbar with shell plugin, interaction and graph support
@@ -188,8 +191,6 @@ cask "font-meslo-lg-nerd-font"
 cask "font-sketchybar-app-font"
 # Web browser
 cask "google-chrome"
-# Keyboard customiser
-cask "karabiner-elements"
 # GPU-based terminal emulator
 cask "kitty"
 # Disk cleaner and storage analyser
