@@ -1,44 +1,15 @@
-
 #!/bin/bash
-
-set -e
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 
 RECTANGLE_PATH="/Applications/Rectangle.app"
 
 remove_rectangle_login_item() {
-    osascript <<'APPLESCRIPT'
-tell application "System Events"
-    repeat with itemRef in (get login items)
-        if name of itemRef is "Rectangle" then
-            delete itemRef
-        end if
-    end repeat
-end tell
-APPLESCRIPT
+    osascript -e 'tell application "System Events" to if (exists login item "Rectangle") then delete login item "Rectangle"' 2>/dev/null
 }
 
 add_rectangle_login_item() {
-    osascript <<'APPLESCRIPT'
-tell application "System Events"
-    set rectangleExists to false
-
-    repeat with itemRef in (get login items)
-        if name of itemRef is "Rectangle" then
-            set rectangleExists to true
-        end if
-    end repeat
-
-    if not rectangleExists then
-        make login item at end with properties {
-            name:"Rectangle",
-            path:"/Applications/Rectangle.app",
-            hidden:false
-        }
-    end if
-end tell
-APPLESCRIPT
+    osascript -e "tell application \"System Events\" to if not (exists login item \"Rectangle\") then make login item at end with properties {name:\"Rectangle\", path:\"$RECTANGLE_PATH\", hidden:false}" 2>/dev/null
 }
 
 set_dock() {
@@ -50,25 +21,59 @@ set_dock() {
     defaults write com.apple.dock autohide-time-modifier -float "$animation"
 }
 
+
 set_menu_bar() {
     local hide_everywhere="$1"
 
     if [[ "$hide_everywhere" == "true" ]]; then
-        # Always hide the menu bar
-        defaults write -g _HIHideMenuBar -bool true
-        defaults write -g AppleMenuBarVisibleInFullscreen -bool false
+        defaults write com.apple.controlcenter AutoHideMenuBarOption -int ALWAYS_VALUE
     else
-        # Hide only in fullscreen
-        defaults write -g _HIHideMenuBar -bool false
-        defaults write -g AppleMenuBarVisibleInFullscreen -bool false
+        defaults write com.apple.controlcenter AutoHideMenuBarOption -int NORMAL_VALUE
+    fi
+
+    killall ControlCenter 2>/dev/null || true
+    killall SystemUIServer 2>/dev/null || true
+}
+
+stop_rift() {
+    local uid label
+    uid=$(id -u)
+    label="sh.brew.rift"
+
+    echo "Rift before stop:"
+    pgrep -ilf 'Rift.app/Contents/MacOS/rift' || echo "  (not running)"
+
+    brew services stop rift
+
+	rift service stop
+	rift service uninstall
+
+    # Make sure launchd drops it and won't restart it
+    launchctl bootout "gui/$uid/$label" 2>&1 || true
+    launchctl disable "gui/$uid/$label" 2>&1 || true
+
+    for _ in 1 2 3 4 5 6; do
+        pgrep -f 'Rift.app/Contents/MacOS/rift' >/dev/null || break
+        sleep 0.5
+    done
+
+    pkill -f 'Rift.app/Contents/MacOS/rift' 2>/dev/null || true
+    sleep 1
+
+    if pgrep -f 'Rift.app/Contents/MacOS/rift' >/dev/null; then
+        echo "Warning: Rift is still running:"
+        pgrep -ilf 'Rift.app/Contents/MacOS/rift'
+    else
+        echo "Rift stopped."
     fi
 }
 
 enable_tiler() {
     echo "Enabling tiling mode..."
+	rm -f ~/.config/kitty/startup.conf
 
     # Quit Rectangle and remove its login item
-    remove_rectangle_login_item
+    remove_rectangle_login_item || true
     pkill -x Rectangle 2>/dev/null || true
 
     # Start Rift
@@ -85,9 +90,10 @@ enable_tiler() {
     set_dock 1000 0
 
     # Hide native menu bar everywhere
-    set_menu_bar true
+    #set_menu_bar true
 
     killall Dock 2>/dev/null || true
+    killall SystemUIServer 2>/dev/null || true
 
     echo "Tiling mode enabled."
 }
@@ -95,28 +101,36 @@ enable_tiler() {
 disable_tiler() {
     echo "Disabling tiling mode..."
 
-    # Stop and unregister Rift
-    rift service uninstall 2>/dev/null || true
+	echo 'os_window_state fullscreen' > ~/.config/kitty/startup.conf
+
+
+    stop_rift
 
     # Stop and unregister Homebrew services
     brew services stop sketchybar 2>/dev/null || true
     brew services stop borders 2>/dev/null || true
+    pkill -x stats_provider 2>/dev/null || true
 
     # Restore normal Dock auto-hide behavior
     set_dock 0.15 0.3
 
     # Show menu bar normally, except in fullscreen
-    set_menu_bar false
+    #set_menu_bar false
 
     killall Dock 2>/dev/null || true
+    killall SystemUIServer 2>/dev/null || true
 
     # Open Rectangle and add it to login items
     if [[ -d "$RECTANGLE_PATH" ]]; then
-        open -a "$RECTANGLE_PATH"
-        add_rectangle_login_item
+        open -a "$RECTANGLE_PATH" || true
+        add_rectangle_login_item || echo "Warning: could not add Rectangle login item"
     else
         echo "Warning: Rectangle.app not found at $RECTANGLE_PATH"
     fi
+
+	killall kitty
+
+	open -a Kitty
 
     echo "Manual window management enabled."
 }
@@ -133,4 +147,3 @@ case "$1" in
         exit 1
         ;;
 esac
-

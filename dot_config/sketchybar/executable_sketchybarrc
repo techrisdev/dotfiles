@@ -46,9 +46,15 @@ sketchybar --add item cpu_temp right \
 #                  shadow=off sticky=on padding_left=6 padding_right=6 \
 #                  topmost=on corner_radius=12
 
-sketchybar --bar position=top height=38 color=0xff434c5e blur_radius=0 \
-                 shadow=off sticky=on padding_left=10 padding_right=10 margin=10 y_offset=6 \
-                 topmost=on corner_radius=12
+#sketchybar --bar position=top height=38 color=0xff434c5e blur_radius=0 \
+
+#                 shadow=off sticky=on padding_left=10 padding_right=10 margin=10 y_offset=6 \
+#                 topmost=on corner_radius=12
+#
+sketchybar --bar position=top height=40 color=0xff434c5e blur_radius=0 \
+                 shadow=off sticky=on topmost=on 
+
+
 
 sketchybar --default updates=when_shown \
                      icon.font="$FONT:Bold:15.0" \
@@ -79,7 +85,7 @@ for i in 1 2 3 4; do
                          padding_left=2 padding_right=2 \
                          background.color=$YELLOW \
                          background.corner_radius=7 \
-                         background.height=20 \
+                         background.height=$PILL_H \
                          background.drawing=off \
                          click_script="/opt/homebrew/bin/rift-cli execute workspace switch $INDEX"
 done
