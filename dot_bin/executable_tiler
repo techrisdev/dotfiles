@@ -94,6 +94,8 @@ enable_tiler() {
 
     killall Dock 2>/dev/null || true
     killall SystemUIServer 2>/dev/null || true
+	killall kitty
+	open -a Kitty
 
     echo "Tiling mode enabled."
 }

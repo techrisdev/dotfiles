@@ -101,7 +101,7 @@ app_rules = [
 "Alt + Tab" = "switch_to_last_workspace"
 
 # Fullscreen
-"Alt + Shift + F" = "toggle_fullscreen_within_gaps"
+"Cmd + Shift + F" = "toggle_fullscreen_within_gaps"
 
 # Service mode
 "Alt + Shift + Semicolon" = { binding_mode = "service" }
